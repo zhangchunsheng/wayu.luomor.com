@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wayu（蛙鱼）是一款清透顺滑、轻盈灵动的 WordPress 开源主题，支持日夜模式、无刷新加载、博客/CMS/企业三种布局与丰富的内容互动功能。" />
+    <meta name="theme-color" content="#f3f6f2" />
+    <meta property="og:title" content="Wayu 蛙鱼 — 让内容自由流动" />
+    <meta property="og:description" content="一款为创作者而生的高颜值 WordPress 自适应主题。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/wayu-preview.png" />
+    <link rel="icon" type="image/png" href="/brand/wayu.png" />
+    <title>Wayu 蛙鱼 — 清透顺滑的 WordPress 主题</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('wayu-site-theme');
+          const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (_) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至主要内容</a>
+
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M15 22v-3.9c.04-1-.35-1.96-1.1-2.6 3.6-.4 7.1-1.8 7.1-7.7 0-1.7-.6-3.1-1.6-4.2.2-.4.7-2-.1-4.1 0 0-1.3-.4-4.4 1.6a15.2 15.2 0 0 0-8 0C3.8-.9 2.5-.5 2.5-.5c-.8 2.1-.3 3.7-.1 4.1-1 1.1-1.6 2.5-1.6 4.2 0 5.9 3.5 7.3 7.1 7.7-.7.6-1.1 1.5-1.1 2.6V22M6 18c-3 .9-3-1.5-4-2"/></symbol>
+      <symbol id="icon-flow" viewBox="0 0 24 24"><path d="M3 8c3-3 5 3 9 0s6 3 9 0M3 16c3-3 5 3 9 0s6 3 9 0"/></symbol>
+      <symbol id="icon-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></symbol>
+      <symbol id="icon-devices" viewBox="0 0 24 24"><rect x="2" y="4" width="15" height="12" rx="2"/><path d="M6 20h6M9 16v4"/><rect x="17" y="8" width="5" height="12" rx="1"/></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l3.5-.7L20 6.8 17.2 4 4.7 16.5 4 20Z"/><path d="m13 20 7-7"/></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 12 0v2M16 4.5a4 4 0 0 1 0 7.5M17 15a6 6 0 0 1 5 6"/></symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="#overview" aria-label="Wayu 蛙鱼首页">
+          <img src="/brand/wayu.png" alt="" width="42" height="42" />
+          <span class="brand-name">Wayu<span>蛙鱼</span></span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <a href="#layouts">布局</a>
+          <a href="#features">功能</a>
+          <a href="#install">安装</a>
+          <a href="#faq">常见问题</a>
+          <a href="https://github.com/zhangchunsheng/wordpress-theme-wayu/blob/main/USAGE.md" target="_blank" rel="noreferrer">使用文档</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-button nav-theme" type="button" data-theme-toggle aria-label="切换至深色模式" title="切换日夜模式">
+            <svg class="sun-icon"><use href="#icon-sun"></use></svg>
+            <svg class="moon-icon"><use href="#icon-moon"></use></svg>
+          </button>
+          <a class="github-link" href="https://github.com/zhangchunsheng/wordpress-theme-wayu" target="_blank" rel="noreferrer">
+            <svg><use href="#icon-github"></use></svg><span>GitHub</span>
+          </a>
+          <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+            <svg class="menu-icon"><use href="#icon-menu"></use></svg>
+            <svg class="close-icon"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="overview">
+        <svg class="flow-lines" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-80 390C180 250 300 500 580 365S990 250 1520 400" />
+          <path d="M-80 425C180 285 300 535 580 400S990 285 1520 435" />
+          <path d="M-80 460C180 320 300 570 580 435S990 320 1520 470" />
+        </svg>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker"><span></span> 为创作者而生的 WordPress 主题</p>
+            <h1>清透顺滑，<br />让内容自由流动。</h1>
+            <p class="hero-description">Wayu（蛙鱼）将轻盈的设计与完整的内容工具放在一起。写作、阅读、互动，都在同一个舒适的空间里自然发生。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/zhangchunsheng/wordpress-theme-wayu/releases" target="_blank" rel="noreferrer">
+                <svg><use href="#icon-download"></use></svg>下载主题
+              </a>
+              <a class="text-link" href="#layouts">探索主题<span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-meta" aria-label="项目特点">
+              <span>GPL-3.0 开源</span><span>WordPress 6.0+</span><span>PHP 7.4+</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="stage-heading">
+              <span><i></i> 主题实拍</span>
+              <button class="stage-theme-button" type="button" data-theme-toggle aria-label="切换至深色模式">
+                <svg class="sun-icon"><use href="#icon-sun"></use></svg>
+                <svg class="moon-icon"><use href="#icon-moon"></use></svg>
+                <span class="theme-label">切换到夜晚</span>
+              </button>
+            </div>
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <div class="browser-address">wayu.luomor.com</div>
+                <div class="browser-mark">W</div>
+              </div>
+              <img class="theme-screenshot" src="/images/wayu-preview.png" alt="Wayu 主题首页实拍，包含轮播图、文章列表、天气与热门文章侧边栏" width="1200" height="900" />
+            </div>
+            <p class="visual-caption"><span>白天与黑夜，随心切换</span><span>桌面与移动端，自适应呈现</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="capability-strip" aria-label="核心能力">
+        <div class="capability-inner">
+          <div><svg><use href="#icon-flow"></use></svg><span><strong>无刷新浏览</strong>让每一次翻页更连贯</span></div>
+          <div><svg><use href="#icon-layout"></use></svg><span><strong>三种布局</strong>博客、CMS 与企业站点</span></div>
+          <div><svg><use href="#icon-devices"></use></svg><span><strong>全端自适应</strong>在大屏与小屏上都自然</span></div>
+        </div>
+      </section>
+
+      <section class="section layouts-section" id="layouts">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="section-kicker">外观服务于内容</p>
+            <h2>一款主题，三种表达。</h2>
+          </div>
+          <p>从一个人的长期写作，到内容丰富的资讯门户，再到清晰专业的品牌官网，选择合适的布局，不必推翻重来。</p>
+        </div>
+
+        <div class="layout-tabs" role="tablist" aria-label="选择布局预览">
+          <button id="tab-blog" role="tab" aria-selected="true" aria-controls="layout-blog" data-layout="blog" type="button"><span>博客布局</span><small>专注于写作与阅读</small></button>
+          <button id="tab-cms" role="tab" aria-selected="false" aria-controls="layout-cms" data-layout="cms" type="button" tabindex="-1"><span>CMS 布局</span><small>组织丰富的内容频道</small></button>
+          <button id="tab-business" role="tab" aria-selected="false" aria-controls="layout-business" data-layout="business" type="button" tabindex="-1"><span>企业布局</span><small>清晰地展示品牌与服务</small></button>
+        </div>
+
+        <div class="layout-panel" id="layout-blog" role="tabpanel" aria-labelledby="tab-blog">
+          <div class="layout-copy">
+            <p class="layout-number">Blog</p>
+            <h3>把阅读的节奏，<br />还给每一位访客。</h3>
+            <p>文章列表、分类与标签井然有序，配合多级目录、代码复制、图片懒加载和无刷新加载，让长篇内容也读得轻松。</p>
+            <ul class="check-list"><li>响应式文章列表与侧边栏</li><li>文章目录、阅读统计与代码复制</li><li>评论、点赞、打赏与海报分享</li></ul>
+          </div>
+          <div class="layout-demo demo-blog" aria-label="博客布局示意">
+            <div class="demo-top"><span class="demo-logo">蛙鱼志</span><span>文章&nbsp;&nbsp; 归档&nbsp;&nbsp; 关于</span><i></i></div>
+            <div class="demo-blog-body">
+              <div class="demo-article-main"><small>随笔 · 2026</small><strong>把日常写成值得收藏的文字</strong><p>记录那些稍纵即逝的灵感，也记录平凡生活里的闪光时刻。</p><div class="demo-image landscape"><span>WAYU JOURNAL</span></div></div>
+              <div class="demo-side"><small>关于作者</small><div class="demo-avatar"></div><strong>认真写字，自在生活。</strong><p>在这里分享设计、技术与阅读。</p><hr /><small>热门文章</small><span>如何保持创作的热情</span><span>我的效率工具清单</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="layout-panel" id="layout-cms" role="tabpanel" aria-labelledby="tab-cms" hidden>
+          <div class="layout-copy">
+            <p class="layout-number">CMS</p>
+            <h3>内容再多，<br />也有自己的秩序。</h3>
+            <p>轮播、频道、专题与文章模块灵活组合，让不同类型的内容各就其位。适合资讯站、教程站与资源站。</p>
+            <ul class="check-list"><li>模块化首页与多频道内容组织</li><li>轮播图、广告位与公告组件</li><li>缓存、图片懒加载与加载更多</li></ul>
+          </div>
+          <div class="layout-demo demo-cms" aria-label="CMS 布局示意">
+            <div class="demo-top"><span class="demo-logo">蛙鱼精选</span><span>首页&nbsp;&nbsp; 设计&nbsp;&nbsp; 科技&nbsp;&nbsp; 生活</span><i></i></div>
+            <div class="cms-feature"><div><small>本周焦点</small><strong>发现好内容，<br />也发现新的灵感</strong><span>阅读专题</span></div><div class="cms-orbit"><i></i></div></div>
+            <div class="cms-columns"><div><small>设计</small><strong>让界面更清晰的 5 个方法</strong><p>从留白、层级与字体开始。</p></div><div><small>效率</small><strong>重新整理你的数字工作台</strong><p>少一点切换，多一点专注。</p></div><div><small>生活</small><strong>周末城市散步指南</strong><p>在街角遇见不一样的风景。</p></div></div>
+          </div>
+        </div>
+
+        <div class="layout-panel" id="layout-business" role="tabpanel" aria-labelledby="tab-business" hidden>
+          <div class="layout-copy">
+            <p class="layout-number">Business</p>
+            <h3>让品牌被看见，<br />也让价值被理解。</h3>
+            <p>用明确的内容层级介绍产品、服务与团队，配合菜单、轮播和友链等模块，搭建轻量而完整的企业站点。</p>
+            <ul class="check-list"><li>品牌首屏与服务内容展示</li><li>响应式导航与移动端适配</li><li>SEO 标题、描述与关键词优化</li></ul>
+          </div>
+          <div class="layout-demo demo-business" aria-label="企业布局示意">
+            <div class="demo-top"><span class="demo-logo">WAYU STUDIO</span><span>服务&nbsp;&nbsp; 案例&nbsp;&nbsp; 团队&nbsp;&nbsp; 联系</span><i></i></div>
+            <div class="business-hero"><small>创意与技术的交汇处</small><strong>好设计，<br />让每一次沟通更简单。</strong><p>为认真做产品的团队，打造清晰、耐看、有用的数字体验。</p><span>开始一个项目</span><div class="business-symbol">W<i></i><i></i></div></div>
+            <div class="business-services"><div><b>品牌设计</b><span>建立一致的视觉语言</span></div><div><b>网站体验</b><span>让内容更容易理解</span></div><div><b>产品开发</b><span>把想法变成可靠产品</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features-section" id="features">
+        <div class="features-intro">
+          <p class="section-kicker">不止于好看</p>
+          <h2>从发布到互动，<br />一套主题就够了。</h2>
+          <p>Wayu 将创作、阅读、运营所需的功能融入主题，让站长少一点重复配置，多一点专注内容的时间。</p>
+          <a class="text-link" href="https://github.com/zhangchunsheng/wordpress-theme-wayu/blob/main/USAGE.md" target="_blank" rel="noreferrer">查看完整功能指南<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="feature-list">
+          <article class="feature-item"><svg><use href="#icon-bolt"></use></svg><div><h3>连贯的浏览体验</h3><p>全局无刷新加载、首页加载更多、评论 Ajax 提交与分页，减少等待和页面跳动。</p></div><span>流畅</span></article>
+          <article class="feature-item"><svg><use href="#icon-pen"></use></svg><div><h3>为内容创作而准备</h3><p>短代码、Gutenberg 提示框、文章多级目录、代码复制、海报生成，满足多种表达。</p></div><span>创作</span></article>
+          <article class="feature-item"><svg><use href="#icon-users"></use></svg><div><h3>完整的用户体系</h3><p>前台用户中心、登录注册与找回密码，支持 QQ、GitHub、Gitee、微博等登录方式。</p></div><span>连接</span></article>
+          <article class="feature-item"><svg><use href="#icon-heart"></use></svg><div><h3>让读者参与其间</h3><p>评论邮件通知、点赞、打赏与分享，搭配朋友圈、读者墙和友情链接页面。</p></div><span>互动</span></article>
+          <article class="feature-item"><svg><use href="#icon-search"></use></svg><div><h3>兼顾发现与性能</h3><p>SEO 标题与描述优化、阅读统计、缓存和图片懒加载，让内容更容易被发现。</p></div><span>增长</span></article>
+          <article class="feature-item"><svg><use href="#icon-sliders"></use></svg><div><h3>你的站点，由你定义</h3><p>基于 Vue 3 与 Naive UI 的后台设置，自定义主色、SMTP、验证码、广告位与在线更新。</p></div><span>自由</span></article>
+        </div>
+      </section>
+
+      <section class="extension-band" aria-label="更多扩展能力">
+        <p>还有这些，等待你探索</p>
+        <div class="extension-list"><span>ChatGPT 对话</span><span>AI 绘画</span><span>DPlayer 视频</span><span>Twemoji 表情</span><span>随机文章</span><span>书籍推荐</span><span>文章归档</span><span>小工具</span></div>
+        <small>AI 功能需配置相应的第三方服务后使用。</small>
+      </section>
+
+      <section class="section install-section" id="install">
+        <div class="install-shell">
+          <div class="install-heading">
+            <p class="section-kicker">开始你的下一站</p>
+            <h2>三步，启用 Wayu。</h2>
+            <p>不需要复杂的环境配置。下载主题安装包，在 WordPress 后台上传，即可开始。</p>
+            <a class="button button-light" href="https://github.com/zhangchunsheng/wordpress-theme-wayu/releases" target="_blank" rel="noreferrer"><svg><use href="#icon-download"></use></svg>前往 Releases 下载</a>
+          </div>
+          <ol class="install-steps">
+            <li><span>01</span><div><h3>下载主题安装包</h3><p>选择 Releases 中的 Wayu-VX.Y.Z.zip。GitHub 的 Source code 是源码快照，不是主题安装包。</p></div></li>
+            <li><span>02</span><div><h3>上传并启用</h3><p>进入 WordPress 后台「外观 → 主题 → 添加 → 上传主题」，选择安装包并启用。</p></div></li>
+            <li><span>03</span><div><h3>按自己的方式自定义</h3><p>选择布局与日夜模式，配置菜单、主色和功能模块，让站点成为你的样子。</p></div></li>
+          </ol>
+          <div class="source-command">
+            <div><span>开发者也可以从源码开始</span><small>需要 Node.js 14+；主题运行需要 WordPress 6.0+ 与 PHP 7.4+</small></div>
+            <div class="code-line"><code id="clone-command">git clone https://github.com/zhangchunsheng/wordpress-theme-wayu.git</code><button type="button" id="copy-command" aria-label="复制 Git 克隆命令"><svg><use href="#icon-copy"></use></svg><span>复制</span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="faq-heading"><p class="section-kicker">在开始之前</p><h2>你可能想知道。</h2><p>还有其他问题？欢迎到 GitHub 提交 Issue，一起让 Wayu 变得更好。</p><a class="text-link" href="https://github.com/zhangchunsheng/wordpress-theme-wayu/issues" target="_blank" rel="noreferrer">前往问题反馈<span aria-hidden="true">↗</span></a></div>
+        <div class="faq-list">
+          <details open><summary>Wayu 可以免费使用吗？<span></span></summary><p>可以。Wayu 基于 GPL-3.0 协议开源，你可以获取、使用和修改源码。请遵守开源协议，并保留相关版权与署名信息。</p></details>
+          <details><summary>使用主题需要什么环境？<span></span></summary><p>运行主题需要 WordPress 6.0 或更高版本、PHP 7.4 或更高版本。Node.js 14+ 仅在修改源码并进行前端构建时需要。</p></details>
+          <details><summary>可以直接上传 GitHub 的 Source code 吗？<span></span></summary><p>不建议。Source code 是源码快照，并非可安装的主题包。请在 Releases 页面下载对应版本的 Wayu-VX.Y.Z.zip，并在安装前备份网站和数据库。</p></details>
+          <details><summary>可以修改颜色、布局和功能吗？<span></span></summary><p>可以。主题后台支持自定义主色、三种布局和丰富的功能选项。开发者还可以修改 Less 与 JavaScript 源码，再使用 npm run build 构建。</p></details>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="cta-orbit" aria-hidden="true"><i></i><i></i><img src="/brand/wayu.png" alt="" /></div>
+        <p>清透顺滑 · 轻盈灵动</p>
+        <h2>下一次表达，<br />就从 Wayu 开始。</h2>
+        <div class="cta-actions"><a class="button button-primary" href="https://github.com/zhangchunsheng/wordpress-theme-wayu/releases" target="_blank" rel="noreferrer"><svg><use href="#icon-download"></use></svg>获取主题</a><a class="button button-outline" href="https://github.com/zhangchunsheng/wordpress-theme-wayu" target="_blank" rel="noreferrer"><svg><use href="#icon-github"></use></svg>访问 GitHub</a></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand" href="#overview"><img src="/brand/wayu.png" alt="" width="38" height="38" /><span class="brand-name">Wayu<span>蛙鱼</span></span></a>
+        <p>随内容，自由流动。</p>
+        <nav aria-label="页脚导航"><a href="https://github.com/zhangchunsheng/wordpress-theme-wayu/blob/main/USAGE.md" target="_blank" rel="noreferrer">使用文档</a><a href="https://github.com/zhangchunsheng/wordpress-theme-wayu/releases" target="_blank" rel="noreferrer">版本发布</a><a href="https://github.com/zhangchunsheng/wordpress-theme-wayu/issues" target="_blank" rel="noreferrer">问题反馈</a><a href="https://github.com/zhangchunsheng/wordpress-theme-wayu/blob/main/LICENSE" target="_blank" rel="noreferrer">GPL-3.0</a></nav>
+      </div>
+      <div class="footer-bottom"><span>© <span id="current-year">2026</span> Wayu 蛙鱼主题</span><span>Made for WordPress, made for creators.</span></div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">克隆命令已复制</div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

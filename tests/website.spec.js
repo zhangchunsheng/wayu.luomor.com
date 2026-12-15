@@ -21,7 +21,8 @@ test('desktop renders, switches layouts and toggles day/night mode', async ({ pa
   await page.screenshot({ path: 'test-results/wayu-desktop.png', fullPage: true });
   await expect(page.locator('#latest')).toContainText('SEO 与 GEO 生成式优化');
   await expect(page.locator('#latest')).toContainText('Live2D 中文看板娘');
-  await expect(page.locator('#latest')).toContainText('前台音乐设置与六枝雪花');
+  await expect(page.locator('#latest')).toContainText('动态歌单与前台音乐控制');
+  await expect(page.locator('#latest')).toContainText('40×40px 透明图标');
   await expect(page.locator('#latest')).toContainText('徐州汉文化主题');
 
   await page.getByRole('tab', { name: /CMS 布局/ }).click();

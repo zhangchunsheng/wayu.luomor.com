@@ -1,12 +1,27 @@
 import { test, expect } from '@playwright/test';
 
+// Keep browser checks deterministic: the site is self-contained, while ads and
+// analytics are third-party services that may never finish loading in CI.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/*', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === '127.0.0.1' || url.hostname === 'localhost') {
+      return route.continue();
+    }
+    return route.abort();
+  });
+});
+
 test('desktop renders, switches layouts and toggles day/night mode', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toContainText('让内容自由流动');
   await expect(page.locator('.theme-screenshot')).toBeVisible();
   await page.screenshot({ path: 'test-results/wayu-desktop.png', fullPage: true });
+  await expect(page.locator('#latest')).toContainText('SEO 与 GEO 生成式优化');
+  await expect(page.locator('#latest')).toContainText('Live2D 中文看板娘');
+  await expect(page.locator('#latest')).toContainText('徐州汉文化主题');
 
   await page.getByRole('tab', { name: /CMS 布局/ }).click();
   await expect(page.locator('#layout-cms')).toBeVisible();
@@ -28,7 +43,7 @@ test('desktop renders, switches layouts and toggles day/night mode', async ({ pa
 
 test('mobile navigation and layout panels work without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: '打开导航菜单' }).click();
   await expect(page.locator('#site-nav')).toBeVisible();
   await page.locator('#site-nav').getByRole('link', { name: '布局', exact: true }).click();
@@ -50,7 +65,7 @@ test('mobile navigation and layout panels work without horizontal overflow', asy
 
 test('copy command gives feedback and writes to the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/#install');
+  await page.goto('/#install', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: '复制 Git 克隆命令' }).click();
   await expect(page.locator('#copy-command span')).toHaveText('已复制');
   await expect(page.getByRole('status')).toHaveText('克隆命令已复制');

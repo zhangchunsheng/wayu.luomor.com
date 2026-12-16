@@ -284,9 +284,9 @@ var _hmt = _hmt || [];
           <article class="feature-item"><svg><use href="#icon-search"></use></svg><div><h3>SEO 与 GEO 生成式优化</h3><p>按页面生成 canonical、Open Graph 和 robots 规则，提供真实摘要、实体、参考文献与 Article/WebSite JSON-LD，并可选择性开启 llms.txt。</p></div><span>可发现</span></article>
           <article class="feature-item"><svg><use href="#icon-users"></use></svg><div><h3>Live2D 中文看板娘</h3><p>内置 Shizuku、Koharu、Haruto 模型，支持中文欢迎语、点击回复与本地普通话语音，还能屏蔽模型原生音效，避免多语言混播。</p></div><span>可互动</span></article>
           <article class="feature-item"><svg><use href="#icon-bolt"></use></svg><div><h3>动态歌单与前台音乐控制</h3><p>后台可追加多首音乐并逐项启用，内置曲目默认勾选、链接自动去重；新增《烙馍卷起徐州香》《汉风穿过户部山》《云龙湖畔的日子》《大席飘香》四首徐州原创歌曲，访客可选曲、循环、调节音量，也可设置仅首页播放。</p></div><span>更生动</span></article>
-          <article class="feature-item"><svg><use href="#icon-layout"></use></svg><div><h3>四套浅色主题配色</h3><p>默认主题、柔和绿、浅粉与徐州汉文化主题，装饰随配色同步切换；选中菜单显示 40×40px 优化透明图标，区块右上角香包按高度适配，边框预设可独立选择，侧边栏仅保留基础边框。</p></div><span>可选择</span></article>
+          <article class="feature-item"><svg><use href="#icon-layout"></use></svg><div><h3>四套浅色主题配色</h3><p>默认主题、柔和绿、浅粉与徐州汉文化主题，装饰随配色同步切换；选中菜单的 40×40px 优化透明图标直接输出到首屏 HTML 并提前预加载，主题切换时同步更新；区块右上角香包按高度适配，侧边栏仅保留基础边框并禁用装饰伪元素。</p></div><span>可选择</span></article>
           <article class="feature-item"><svg><use href="#icon-pen"></use></svg><div><h3>更自然的阅读与创作</h3><p>优化卡片、排版、按钮与正文层次，增加作者和时间信息、可见摘要与参考资料；HTML 文本小工具支持安全渲染和短代码。</p></div><span>更清晰</span></article>
-          <article class="feature-item"><svg><use href="#icon-devices"></use></svg><div><h3>更友好的加载与阅读体验</h3><p>图片尽量懒加载，非关键效果脚本延迟执行，Live2D 默认首次交互后初始化；同时保留键盘焦点、用户缩放、减少动态效果偏好和响应式布局。</p></div><span>更友好</span></article>
+          <article class="feature-item"><svg><use href="#icon-devices"></use></svg><div><h3>更友好的加载与阅读体验</h3><p>图片尽量懒加载，非关键效果脚本延迟执行；Live2D 和背景音乐只在普通内容交互后启用，点击主题调色板、菜单、按钮或表单控件不会误触发模型或音乐。</p></div><span>更友好</span></article>
         </div>
       </section>
 
@@ -320,6 +320,7 @@ var _hmt = _hmt || [];
           <details><summary>为什么中文语音或背景音乐需要首次交互？<span></span></summary><p>浏览器通常会限制网页自动播放声音。Wayu 会等待首次用户操作后播放，也可以关闭「首次交互后自动播放」，让背景音乐仅在主动点击播放按钮时启动。</p></details>
           <details><summary>访客可以自行选择背景音乐吗？<span></span></summary><p>可以。点击右侧「音乐设置」即可打开弹窗，选择曲目、随机/顺序/单曲循环、循环开关和音量。设置按钮下方还提供纯图标的上一首、播放/暂停和下一首按钮，偏好保存在当前浏览器中。</p></details>
           <details><summary>如何减少详情页加载时间？<span></span></summary><p>图片使用懒加载，非关键效果脚本延迟执行，Live2D 默认在用户首次交互后初始化；主题选择图标沿用 Font Awesome 样式，菜单装饰图标也提供 40×40px 优化文件。</p></details>
+          <details><summary>切换主题会启动背景音乐或 Live2D 吗？<span></span></summary><p>不会。主题调色板、菜单、按钮、表单和音乐控件均被排除，只有普通内容区域交互才会触发首次自动播放或 Live2D 懒加载；手动点击播放按钮仍可正常播放。</p></details>
           <details><summary>GEO 和 llms.txt 会自动开启吗？<span></span></summary><p>不会。GEO 与实验性的 llms.txt 默认均关闭，需要站长在后台主动启用。摘要和引用由编辑真实维护，不会调用在线 AI 编造内容；使用第三方 SEO 插件时会避免重复 Schema。</p></details>
         </div>
       </section>

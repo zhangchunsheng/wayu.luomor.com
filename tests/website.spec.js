@@ -20,7 +20,8 @@ test('desktop renders, switches layouts and toggles day/night mode', async ({ pa
   await expect(page.locator('.theme-screenshot')).toBeVisible();
   await page.screenshot({ path: 'test-results/wayu-desktop.png', fullPage: true });
   await expect(page.locator('#latest')).toContainText('SEO 与 GEO 生成式优化');
-  await expect(page.locator('#latest')).toContainText('更清晰的阅读与验证码体验');
+  await expect(page.locator('#latest')).toContainText('退出登录后仍保留汉文化等偏好');
+  await expect(page.locator('#faq')).toContainText('退出登录后主题会恢复默认吗？');
   await expect(page.locator('#faq')).toContainText('图片验证码做了哪些优化？');
   await expect(page.locator('#latest')).toContainText('Live2D 中文看板娘');
   await expect(page.locator('#latest')).toContainText('首屏 HTML 并提前预加载');

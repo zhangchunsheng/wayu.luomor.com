@@ -27,10 +27,12 @@ test('desktop renders, switches layouts and toggles day/night mode', async ({ pa
   await expect(page.locator('#faq')).toContainText('切换主题会启动背景音乐或 Live2D 吗？');
   await expect(page.locator('#latest')).toContainText('徐州原创歌曲');
   await expect(page.locator('#latest')).toContainText('图片尽量懒加载');
-  await expect(page.locator('#latest')).toContainText('五套浅色主题配色');
-  await expect(page.locator('#latest')).toContainText('锅炝子');
-  await expect(page.locator('#latest')).toContainText('烙馍卷馓子箭头');
-  await expect(page.locator('#latest')).toContainText('旧缓存不再覆盖后台设置');
+  await expect(page.locator('#latest')).toContainText('七套浅色主题配色');
+  await expect(page.locator('#latest')).toContainText('中国红与过年啦');
+  await expect(page.locator('#latest')).toContainText('毛笔与春联鼠标');
+  await expect(page.locator('#latest')).toContainText('手型指针');
+  await expect(page.locator('#faq')).toContainText('主题鼠标如何区分普通区域和链接？');
+  await expect(page.locator('#latest')).toContainText('管理员默认配色与用户选择分开处理');
   await expect(page.locator('#latest')).toContainText('代码与验证码体验优化');
   await expect(page.locator('#faq')).toContainText('代码块的阅读和复制体验有哪些改进？');
 
